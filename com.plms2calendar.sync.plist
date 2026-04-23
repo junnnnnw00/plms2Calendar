@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.plms2calendar.sync</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>VENV_PYTHON_PLACEHOLDER</string>
+        <string>SCRIPT_PATH_PLACEHOLDER</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>WORKING_DIR_PLACEHOLDER</string>
+
+    <!-- Run every 6 hours (21600 seconds). Change via setup_macos.sh -->
+    <key>StartInterval</key>
+    <integer>21600</integer>
+
+    <!-- Run immediately when loaded -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/plms2calendar.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/plms2calendar.err</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+        <key>HOME</key>
+        <string>HOME_PLACEHOLDER</string>
+    </dict>
+</dict>
+</plist>
