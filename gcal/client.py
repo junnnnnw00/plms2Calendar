@@ -13,12 +13,14 @@ STATE_FILE = BASE_DIR / "data" / "synced_ids.json"
 
 
 def _load_state() -> dict:
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text())
     return {"synced_moodle_ids": []}
 
 
 def _save_state(state: dict) -> None:
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     STATE_FILE.write_text(json.dumps(state, indent=2))
 
 
@@ -74,16 +76,13 @@ def sync_assignments(
     for assignment in assignments:
         eid = assignment.moodle_event_id
 
-        # Fast path: local cache
         if eid in synced_set:
             continue
 
-        # Authoritative check: query Google Calendar
         if _event_exists_in_gcal(service, calendar_id, eid):
             synced_set.add(eid)
             continue
 
-        # Create the event
         try:
             body = _build_event_body(assignment)
             service.events().insert(calendarId=calendar_id, body=body).execute()

@@ -12,11 +12,6 @@ TOKEN_FILE = BASE_DIR / "credentials" / "token.json"
 
 
 def get_credentials() -> Credentials:
-    """
-    Load or refresh Google OAuth2 credentials.
-    On first run, opens a browser for the consent flow and saves token.json.
-    Subsequent runs silently refresh the token.
-    """
     creds = None
 
     if TOKEN_FILE.exists():
@@ -28,14 +23,20 @@ def get_credentials() -> Credentials:
         else:
             if not CLIENT_SECRET_FILE.exists():
                 raise FileNotFoundError(
-                    f"Google OAuth credentials not found at {CLIENT_SECRET_FILE}\n"
-                    "Follow README.md to set up Google Cloud Console credentials."
+                    "\n[!] credentials/client_secret.json 파일이 없습니다.\n\n"
+                    "Google Cloud Console에서 발급받아야 합니다:\n"
+                    "  1. https://console.cloud.google.com/ 접속\n"
+                    "  2. Google Calendar API 활성화\n"
+                    "  3. OAuth 2.0 클라이언트 ID 생성 (데스크톱 앱)\n"
+                    "  4. JSON 다운로드 → credentials/client_secret.json 저장\n\n"
+                    "자세한 내용은 README.md를 참고하세요."
                 )
             flow = InstalledAppFlow.from_client_secrets_file(
                 str(CLIENT_SECRET_FILE), SCOPES
             )
             creds = flow.run_local_server(port=0)
 
+        TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
         TOKEN_FILE.write_text(creds.to_json())
         TOKEN_FILE.chmod(0o600)
 
