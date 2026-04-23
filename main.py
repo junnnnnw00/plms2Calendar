@@ -42,8 +42,11 @@ def sync_once() -> None:
     creds = get_credentials()
 
     # 4. Sync to Google Calendar
-    added = sync_assignments(creds, assignments, calendar_id=calendar_id)
-    print(f"[+] Sync complete. {added} new event(s) added to Google Calendar.")
+    added, updated = sync_assignments(creds, assignments, calendar_id=calendar_id)
+    print(
+        f"[+] Sync complete. {added} new event(s) added, "
+        f"{updated} existing event(s) updated in Google Calendar."
+    )
 
 
 if __name__ == "__main__":
